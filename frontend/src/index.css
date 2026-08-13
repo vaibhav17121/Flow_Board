@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Brand */
+  --color-primary-50: #f1efff;
+  --color-primary-100: #e4e0ff;
+  --color-primary-200: #cac3ff;
+  --color-primary-300: #a99cff;
+  --color-primary-400: #8b78fd;
+  --color-primary-500: #6d59f5;
+  --color-primary-600: #5a3fe0;
+  --color-primary-700: #4930b8;
+  --color-primary-800: #3b2894;
+  --color-primary-900: #2f2274;
+
+  /* Neutral (slightly cool, premium slate) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-25: #fbfbfd;
+  --color-neutral-50: #f6f6f9;
+  --color-neutral-100: #eeeef3;
+  --color-neutral-200: #e2e3ea;
+  --color-neutral-300: #cbccd6;
+  --color-neutral-400: #9a9ba9;
+  --color-neutral-500: #71727f;
+  --color-neutral-600: #52535f;
+  --color-neutral-700: #3a3b45;
+  --color-neutral-800: #24252d;
+  --color-neutral-900: #16171d;
+  --color-neutral-950: #0d0e12;
+
+  /* Semantic accents */
+  --color-success-500: #16b981;
+  --color-success-600: #0f9d6d;
+  --color-warning-500: #f5a524;
+  --color-warning-600: #db8a0a;
+  --color-danger-500: #f0475a;
+  --color-danger-600: #d92e42;
+  --color-info-500: #3b9eff;
+
+  /* Label chip palette */
+  --color-chip-violet: #8b78fd;
+  --color-chip-sky: #3fa9f5;
+  --color-chip-emerald: #22c58b;
+  --color-chip-amber: #f0ab26;
+  --color-chip-rose: #f2496b;
+  --color-chip-fuchsia: #dd5fd6;
+  --color-chip-teal: #2bb7ac;
+  --color-chip-slate: #7c8798;
+
+  /* Semantic surface tokens (light defaults; overridden in .dark below) */
+  --color-background: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-secondary: var(--color-neutral-25);
+  --color-surface-hover: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-foreground: var(--color-neutral-900);
+  --color-muted-foreground: var(--color-neutral-500);
+  --color-primary: var(--color-primary-500);
+  --color-primary-foreground: #ffffff;
+  --color-ring: var(--color-primary-400);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-soft: 0 1px 2px 0 rgb(15 15 20 / 0.04), 0 1px 3px 0 rgb(15 15 20 / 0.06);
+  --shadow-elevated: 0 4px 12px -2px rgb(15 15 20 / 0.08), 0 12px 32px -8px rgb(15 15 20 / 0.1);
+  --shadow-floating: 0 8px 24px -4px rgb(15 15 20 / 0.12), 0 24px 60px -12px rgb(15 15 20 / 0.16);
+
+  /* Data viz — validated pairs (see dataviz skill). Status steps are fixed across themes. */
+  --chart-created: #6d59f5;
+  --chart-completed: #16b981;
+  --chart-grid: var(--color-neutral-200);
+  --chart-axis: var(--color-neutral-400);
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --animate-in-fade: fade-in 0.15s ease-out;
+  --animate-in-scale: scale-in 0.15s ease-out;
+  --animate-in-slide-up: slide-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-in-slide-right: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+.dark {
+  --color-background: var(--color-neutral-950);
+  --color-surface: var(--color-neutral-900);
+  --color-surface-secondary: var(--color-neutral-800);
+  --color-surface-hover: #2a2b34;
+  --color-border: #2a2c36;
+  --color-border-strong: #3a3c48;
+  --color-foreground: var(--color-neutral-100);
+  --color-muted-foreground: var(--color-neutral-400);
+  --color-primary: var(--color-primary-400);
+  --color-primary-foreground: #14121f;
+  --color-ring: var(--color-primary-400);
+
+  --shadow-soft: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-elevated: 0 4px 16px -4px rgb(0 0 0 / 0.45), 0 12px 32px -8px rgb(0 0 0 / 0.4);
+  --shadow-floating: 0 8px 28px -6px rgb(0 0 0 / 0.55), 0 30px 70px -14px rgb(0 0 0 / 0.5);
+
+  --chart-created: #8b78fd;
+  --chart-completed: #0f9d6d;
+  --chart-grid: #2a2c36;
+  --chart-axis: #52535f;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-200);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-primary-800);
+  }
+
+  /* Slim, unobtrusive scrollbars that still look intentional */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-400);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Minimal rich-text styling for Tiptap output (editor + read-only render) */
+  .prose-sm :where(p) {
+    margin: 0 0 0.5em;
+  }
+  .prose-sm :where(p:last-child) {
+    margin-bottom: 0;
+  }
+  .prose-sm :where(ul, ol) {
+    margin: 0 0 0.5em;
+    padding-left: 1.25em;
+  }
+  .prose-sm :where(ul) {
+    list-style: disc;
+  }
+  .prose-sm :where(ol) {
+    list-style: decimal;
+  }
+  .prose-sm :where(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  .prose-sm :where(strong) {
+    font-weight: 600;
+  }
+  .prose-sm :where(.is-editor-empty:first-child)::before {
+    content: attr(data-placeholder);
+    color: var(--color-muted-foreground);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+}

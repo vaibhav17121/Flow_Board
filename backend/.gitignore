@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+dev.db
+uploads/cards/
+.env
+.pytest_cache/

@@ -1,0 +1,17 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.addInitScript(() => localStorage.setItem("flowboard-theme", "dark"));
+await page.goto("http://localhost:5173/login", { waitUntil: "load" });
+await page.fill('input[id="email"]', "demo@flowboard.app");
+await page.fill('input[id="password"]', "demo1234");
+await page.click('button[type="submit"]');
+await page.waitForURL("**/dashboard", { timeout: 10000 });
+await page.goto("http://localhost:5173/boards", { waitUntil: "load" });
+await page.click("text=Website Redesign");
+await page.waitForURL("**/boards/*", { timeout: 5000 });
+await page.click("text=Competitor visual research");
+await page.waitForSelector("text=Description", { timeout: 5000 });
+await page.waitForTimeout(400);
+await page.screenshot({ path: process.argv[2] });
+await browser.close();
